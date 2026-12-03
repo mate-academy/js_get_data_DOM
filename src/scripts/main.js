@@ -20,8 +20,7 @@ const populationTags = [...document.querySelectorAll('span.population')]
 
 const total = populationTags.reduce((sum, value) => sum + value, 0);
 
-const average =
-  populationTags.length > 0 ? Math.round(total / populationTags.length) : 0;
+const average = populationTags.length > 0 ? total / populationTags.length : 0;
 
 const totalPopulation = document.querySelector('.total-population');
 const averagePopulation = document.querySelector('.average-population');
