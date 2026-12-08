@@ -2,10 +2,9 @@
 
 // write your code here
 
-const populationData = [...document.querySelectorAll('span.population')].map(
-  (htmlData) =>
-    +htmlData.textContent.replaceAll(',', '').filter((n) => !Number.isNaN(n)),
-);
+const populationData = [...document.querySelectorAll('span.population')]
+  .map((htmlData) => +htmlData.textContent.replaceAll(',', ''))
+  .filter((n) => !Number.isNaN(n));
 
 const totalPopulation = populationData.reduce((total, next) => total + next, 0);
 
