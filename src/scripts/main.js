@@ -2,13 +2,15 @@
 
 // write your code here
 
-const populationData = [...document.querySelectorAll('span.population')]
-  .map((htmlData) => +htmlData.textContent.replaceAll(',', ''))
-  .forEach((n, idx) => {
-    if (!Number.isFinite(n)) {
-      throw new Error(`Incorrect population data collected from index ${idx}`);
-    }
-  });
+const populationData = [...document.querySelectorAll('span.population')].map(
+  (htmlData) => +htmlData.textContent.replaceAll(',', ''),
+);
+
+populationData.forEach((n, idx) => {
+  if (!Number.isFinite(n)) {
+    throw new Error(`Incorrect population data collected from index ${idx}`);
+  }
+});
 
 const totalPopulation = populationData.reduce((total, next) => total + next, 0);
 
