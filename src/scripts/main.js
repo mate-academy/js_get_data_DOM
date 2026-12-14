@@ -4,7 +4,11 @@
 
 const populationData = [...document.querySelectorAll('span.population')]
   .map((htmlData) => +htmlData.textContent.replaceAll(',', ''))
-  .filter((n) => Number.isFinite(n));
+  .forEach((n, idx) => {
+    if (!Number.isFinite(n)) {
+      throw new Error(`Incorrect population data collected from index ${idx}`);
+    }
+  });
 
 const totalPopulation = populationData.reduce((total, next) => total + next, 0);
 
