@@ -43,6 +43,11 @@
   "browserslist": [
     "last 2 versions"
   ],
+  "overrides": {
+    "@mischnic/json-sourcemap": {
+      "@lezer/lr": "1.3.14"
+    }
+  },
   "mateAcademy": {
     "projectType": "layout",
     "linters": {
