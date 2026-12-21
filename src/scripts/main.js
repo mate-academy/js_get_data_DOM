@@ -6,17 +6,21 @@ const averagePopulation = document.querySelector('.average-population');
 
 function calculatePopulation(items) {
   let sum = 0;
+  let count = 0;
 
   items.forEach((element) => {
     const elementPopulation = Number(element.textContent.replaceAll(',', ''));
 
-    sum += elementPopulation;
+    if (Number.isFinite(elementPopulation)) {
+      sum += elementPopulation;
+      count += 1;
+    }
   });
 
-  const average = sum / items.length;
+  const average = count > 0 ? sum / count : 0;
 
   totalPopulation.textContent = sum.toLocaleString('en-US');
-  averagePopulation.textContent = Math.round(average).toLocaleString('en-US');
+  averagePopulation.textContent = average.toLocaleString('en-US');
 }
 
 calculatePopulation(populations);
